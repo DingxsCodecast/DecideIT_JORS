@@ -6403,12 +6403,11 @@ int cpm_controller(struct dblp *instance,
 
         // printf("\nthe objective value is %f\n", solution->alpha);
 
-        if (exitFlag < n_variable)
+        if (exitFlag == 0)
         {
-            // The surviving polyhedron has lower local dimension.  The AMC
-            // point is final on that face; this is the termination rule used
-            // by the archived CP experiment (the reverse-search truncation
-            // signal is handled separately above).
+            // Complete neighbour enumeration on a bounded polytope can
+            // return no neighbours only for a singleton. A positive count
+            // below the ambient dimension does not rule out a better vertex.
             localFlag = true;
             solverFlag = OPTIMAL;
             if (minFlag) P_lobo[0] = 0; else P_upbo[0] = 0;
